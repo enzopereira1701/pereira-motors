@@ -91,6 +91,14 @@ function removerDoCarrinho(id) {
     salvarCarrinho();
     renderizarCarrinho();
 }
+
+function removerDoCarrinho(id) {
+    const item = carrinho.find(item => item.id === id);
+    carrinho = carrinho.filter(item => item.id !== id);
+    descontoAplicado = false;
+    salvarCarrinho();
+    renderizarCarrinho();
+    if (item) alert(`🗑️ "${item.nome}" removido do carrinho.`);}
  
 /* ─── RENDERIZAR PRODUTOS (index.html) ────────────────── */
  
