@@ -1,0 +1,76 @@
+/* formatacão do título */
+.title{
+    color: var(--primary);
+    font-family: var(--title);
+    font-size: var(--title-size);
+    font-weight: 400;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+/* formatacão do texto*/
+.text{
+    color: var(--light);
+    font-family: var(--text);
+    font-size: var(--text-size);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.5px;
+}
+
+/* BOTÃO BASE */
+.btn {
+  display: inline-block;
+  padding: 10px 30px;
+  border-radius: 5px;
+  border: 2px solid var(--primary);
+
+  font-family: var(--text);
+  font-size: var(--text-size);
+  font-weight: 500;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+/* HOVER DO BOTÃO BASE */
+.btn:hover {
+  background-color: var(--primary);
+  color: var(--light);
+  box-shadow: 0 5px 7px rgba(0, 0, 0, 0.2);
+}
+
+/* BOTÃO PRINCIPAL */
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--light);
+  border-color: var(--primary);
+}
+
+/* HOVER PRIMARY */
+.btn-primary:hover {
+  background-color: var(--secundary);
+  border-color: var(--secundary);
+  color: var(--primary);
+}
+
+/* BOTÃO SECUNDÁRIO */
+.btn-secondary {
+  background-color: var(--secundary);
+  border-color: var(--secundary);
+  color: var(--primary);
+}
+
+/* HOVER SECONDARY */
+.btn-secondary:hover {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--light);
+}
+
+.flex{
+    display: flex;
+    gap: 20px;
+}
