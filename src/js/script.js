@@ -18,11 +18,11 @@ const produtos = [
 },
 {
     id: 3,
-    nome: "BMW CE 04",
+    nome: "Voltz Street",
     categoria: "Premium",
     descricao: "Scooter elétrico premium com painel digital e autonomia de 130km.",
     preco: 89900.00,
-    imagem: "../src/assets/images/bmw_ce04.jpg",
+    imagem: "../src/assets/images/voltz_street.jpg",
 },
 {
     id: 4,
@@ -41,3 +41,38 @@ const produtos = [
     imagem: "../src/assets/images/horwin_cr6.jpg",
 },
 ]
+
+function formatarMoeda(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function renderizarProdutos() {
+    const grade = document.getElementById('grade-produtos');
+    if (!grade) return;
+
+    grade.innerHTML = '';
+
+    produtos.forEach(produto => {
+        const card = document.createElement('article');
+        card.classList.add('card-produto');
+
+        card.innerHTML = `
+            <img src="${produto.imagem}" alt="${produto.nome}" />
+            <div class="card-info">
+                <p class="card-categoria">${produto.categoria}</p>
+                <h2 class="card-nome">${produto.nome}</h2>
+                <p class="card-descricao">${produto.descricao}</p>
+                <div class="card-rodape">
+                    <span class="card-preco">${formatarMoeda(produto.preco)}</span>
+                    <button class="btn btn-primary">Comprar</button>
+                </div>
+            </div>
+        `;
+
+        grade.appendChild(card);
+    });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    renderizarProdutos();
+});
