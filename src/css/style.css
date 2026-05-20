@@ -356,3 +356,69 @@ nav ul li a:hover {
 .item-carrinho {
     grid-template-columns: 100px 1fr auto auto;
 }
+
+/* FOOTER */
+footer {
+    background: var(--secundary);
+    border-top: 1px solid #2e2e2e;
+    padding: 40px 40px 20px;
+}
+
+.footer-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-bottom: 30px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links a {
+    font-family: var(--text);
+    font-size: 15px;
+    color: #9a9a9a;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+}
+
+.footer-sociais {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-sociais a {
+    font-family: var(--text);
+    font-size: 14px;
+    color: #9a9a9a;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-sociais a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    border-top: 1px solid #2e2e2e;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom p {
+    font-family: var(--text);
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.footer-bottom span {
+    color: var(--primary);
+    font-weight: 600;
+}
