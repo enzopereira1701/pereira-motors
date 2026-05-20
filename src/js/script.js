@@ -85,4 +85,84 @@ function renderizarProdutos() {
 
 document.addEventListener('DOMContentLoaded', () => {
     renderizarProdutos();
+    renderizarCarrinho();
+
+    const btnDesconto = document.getElementById('btn-desconto');
+    if (btnDesconto) btnDesconto.addEventListener('click', aplicarDesconto);
 });
+
+const carrinho = [
+    { nome: "Switch Urban", qtd: 1, preco: 18900.00, imagem: "/src/assets/images/switch_urban.jpg" },
+    { nome: "Voltz EVS", qtd: 2, preco: 32500.00, imagem: "/src/assets/images/voltz_evs.jpg" },
+    { nome: "Voltz Street", qtd: 1, preco: 89900.00, imagem: "/src/assets/images/voltz_street.jpg" },
+    { nome: "Energica Ego", qtd: 1, preco: 124000.00, imagem: "/src/assets/images/energica_ego.jpg" },
+    { nome: "Horwin CR6", qtd: 3, preco: 24800.00, imagem: "/src/assets/images/horwin_cr6.jpg" },
+];
+
+let descontoAplicado = false;
+
+function calcularTotal(itens) {
+    return itens.reduce((acumulador, item) => {
+        return acumulador + (item.preco * item.qtd);
+    }, 0);
+}
+
+function atualizarExibicaoTotal(valor) {
+    const spanTotal = document.getElementById('total-compra');
+    if (spanTotal) spanTotal.textContent = formatarMoeda(valor);
+
+    const spanSubtotal = document.getElementById('subtotal');
+    if (spanSubtotal) spanSubtotal.textContent = formatarMoeda(calcularTotal(carrinho));
+}
+
+function renderizarCarrinho() {
+    const lista = document.getElementById('lista-carrinho');
+    if (!lista) return;
+
+    lista.innerHTML = '';
+
+    carrinho.forEach(item => {
+        const li = document.createElement('li');
+        li.classList.add('item-carrinho');
+
+        li.innerHTML = `
+            <img class="item-img" src="${item.imagem}" alt="${item.nome}" />
+            <div>
+                <p class="item-nome">${item.nome}</p>
+                <p class="item-qtd">Qtd: ${item.qtd}</p>
+            </div>
+            <span class="item-preco">${formatarMoeda(item.preco * item.qtd)}</span>
+        `;
+
+        lista.appendChild(li);
+    });
+
+    totalAtual = calcularTotal(carrinho);
+    atualizarExibicaoTotal(totalAtual);
+}
+
+function aplicarDesconto() {
+    if (descontoAplicado) return;
+
+    const totalComDesconto = carrinho.reduce((acumulador, item) => {
+        return acumulador + (item.preco * item.qtd * 0.9);
+    }, 0);
+
+    totalAtual = totalComDesconto;
+    descontoAplicado = true;
+
+    atualizarExibicaoTotal(totalAtual);
+
+    const btn = document.getElementById('btn-desconto');
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = '✓ Desconto de 10% aplicado!';
+    }
+
+    const linhaDesconto = document.getElementById('linha-desconto');
+    if (linhaDesconto) {
+        const valorDesconto = calcularTotal(carrinho) - totalAtual;
+        linhaDesconto.style.display = 'flex';
+        document.getElementById('valor-desconto').textContent = `- ${formatarMoeda(valorDesconto)}`;
+    }
+}
