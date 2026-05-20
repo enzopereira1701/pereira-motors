@@ -316,3 +316,43 @@ nav ul li a:hover {
   color: var(--primary);
   font-weight: 700;
 }
+
+/* BOTÃO REMOVER ITEM DO CARRINHO */
+.btn-remover {
+    background: transparent;
+    border: 1px solid #444;
+    border-radius: 8px;
+    color: #ff5555;
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+ 
+.btn-remover:hover {
+    background: #ff5555;
+    border-color: #ff5555;
+    color: #fff;
+    transform: scale(1.1);
+}
+ 
+/* CARRINHO VAZIO */
+.carrinho-vazio {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    padding: 3rem;
+    color: #9a9a9a;
+    font-family: var(--text);
+    font-size: 1.1rem;
+    text-align: center;
+}
+ 
+/* ITEM CARRINHO — ajuste para acomodar o botão remover */
+.item-carrinho {
+    grid-template-columns: 100px 1fr auto auto;
+}
