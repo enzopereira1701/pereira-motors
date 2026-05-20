@@ -12,7 +12,7 @@ nav {
 
   padding: 15px 40px;
 
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(30, 30, 30, 0.85);
   backdrop-filter: blur(10px);
 
   z-index: 1000;
@@ -45,6 +45,9 @@ nav {
   color: var(--primary);
 }
 
+nav {
+  background: var(--secundary);  /* troca o backdrop-filter e background antigo por isso */
+}
 /* MENU */
 nav ul {
   display: flex;
@@ -79,16 +82,13 @@ nav ul li a:hover {
 /* HERO */
 
 .hero {
-  height: 90vh;
+  height: 40vh;
   display: flex;
   align-items: center;
   justify-content: center;
 
-  background-image: url("../assets/images/moto_bmw.jpg");
-  background-size: cover;
-  background-position: center;
-
-  position: relative;
+ background: linear-gradient(to right, #1a1a1a, #293a42);
+ position: relative;
 
   margin-top: 70px;
 }
