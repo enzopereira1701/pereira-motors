@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;600&family=Poppins:wght@400;500;700&display=swap');
+
+:root {
+    /* cores */
+    --primary: #00D1FF;
+    --secundary: #1E1E1E;
+    --tertiary: #EDEDED;
+
+    --dark: #000000;
+    --light:#F9F9F9;
+
+
+    /* fontes e tamanhos */
+    /* do título*/
+    --title: 'Orbitron', sans-serif;
+    --title-size: 46px;
+
+    /* dos textos*/
+    --text: 'Montserrat', sans-serif ;
+    --text-size: 18px;
+
+    /* dos botões*/
+    --menu-font: 'Poppins', sans-serif;
+    --menu-size: 14px;
+}
