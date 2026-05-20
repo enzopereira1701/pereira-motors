@@ -5,7 +5,7 @@ const produtos = [
         categoria: "Urban",
         descricao: "Café racer elétrico com motor exposto e acabamento em cobre. Autonomia de 120km.",
         preco: 18900.00,
-        imagem: "../src/assets/images/switch_urban.jpg",
+        imagem: "/src/assets/images/switch_urban.jpg",
     },
     {
         id: 2,
@@ -13,7 +13,7 @@ const produtos = [
         categoria: "Sport",
         descricao: "Café racer elétrico em azul claro com garfo dourado e design aerodinâmico. 0 a 60km/h em 3.5s.",
         preco: 32500.00,
-        imagem: "../src/assets/images/voltz_evs.jpg",
+        imagem: "/src/assets/images/voltz_evs.jpg",
     },
     {
         id: 3,
@@ -21,7 +21,7 @@ const produtos = [
         categoria: "Premium",
         descricao: "Naked futurista com rodas laranja e chassi escuro. Motor de alto torque e 150km de autonomia.",
         preco: 89900.00,
-        imagem: "../src/assets/images/voltz_street.jpg",
+        imagem: "/src/assets/images/voltz_street.jpg",
     },
     {
         id: 4,
@@ -29,7 +29,7 @@ const produtos = [
         categoria: "Superbike",
         descricao: "Naked musculosa com escapamento duplo e posição agressiva. Bateria de longa duração.",
         preco: 124000.00,
-        imagem: "../src/assets/images/energica_ego.jpg",
+        imagem: "/src/assets/images/energica_ego.jpg",
     },
     {
         id: 5,
@@ -37,7 +37,7 @@ const produtos = [
         categoria: "Naked",
         descricao: "Café racer minimalista branco e amarelo com suspensão premium e bateria removível.",
         preco: 24800.00,
-        imagem: "../src/assets/images/horwin_cr6.jpg",
+        imagem: "/src/assets/images/horwin_cr6.jpg",
     },
 ];
  
@@ -204,6 +204,7 @@ function aplicarDesconto() {
     }, 0);
  
     descontoAplicado = true;
+    alert(`🏷️ Desconto de 10% aplicado com sucesso!`);
  
     atualizarExibicaoTotal(totalComDesconto);
  
