@@ -45,7 +45,7 @@ const produtos = [
 let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
 let descontoAplicado = false;
  
-/* ─── UTILITÁRIOS ─────────────────────────────────────── */
+/*UTILITÁRIOS */
  
 function formatarMoeda(valor) {
     return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -59,7 +59,7 @@ function calcularTotal(itens) {
     return itens.reduce((acumulador, item) => acumulador + (item.preco * item.qtd), 0);
 }
  
-/* ─── ADICIONAR AO CARRINHO ───────────────────────────── */
+/* ADICIONAR AO CARRINHO */
  
 function adicionarCarrinho(id) {
     const produto = produtos.find(p => p.id === id);
@@ -83,7 +83,7 @@ function adicionarCarrinho(id) {
     alert(`✅ "${produto.nome}" adicionado ao carrinho!`);
 }
  
-/* ─── REMOVER DO CARRINHO ─────────────────────────────── */
+/* REMOVER DO CARRINHO */
  
 function removerDoCarrinho(id) {
     carrinho = carrinho.filter(item => item.id !== id);
@@ -100,7 +100,7 @@ function removerDoCarrinho(id) {
     renderizarCarrinho();
     if (item) alert(`🗑️ "${item.nome}" removido do carrinho.`);}
  
-/* ─── RENDERIZAR PRODUTOS (index.html) ────────────────── */
+/* RENDERIZAR PRODUTOS (index.html) */
  
 function renderizarProdutos() {
     const grade = document.getElementById('grade-produtos');
@@ -131,7 +131,7 @@ function renderizarProdutos() {
     });
 }
  
-/* ─── ATUALIZAR TOTAIS (loja.html) ────────────────────── */
+/*ATUALIZAR TOTAIS (loja.html)*/
  
 function atualizarExibicaoTotal(valor) {
     const spanTotal = document.getElementById('total-compra');
@@ -141,7 +141,7 @@ function atualizarExibicaoTotal(valor) {
     if (spanSubtotal) spanSubtotal.textContent = formatarMoeda(calcularTotal(carrinho));
 }
  
-/* ─── RENDERIZAR CARRINHO (loja.html) ─────────────────── */
+/* RENDERIZAR CARRINHO (loja.html) */
  
 function renderizarCarrinho() {
     const lista = document.getElementById('lista-carrinho');
@@ -194,7 +194,7 @@ function renderizarCarrinho() {
     atualizarExibicaoTotal(calcularTotal(carrinho));
 }
  
-/* ─── DESCONTO ────────────────────────────────────────── */
+/* DESCONTO */
  
 function aplicarDesconto() {
     if (descontoAplicado || carrinho.length === 0) return;
@@ -222,7 +222,7 @@ function aplicarDesconto() {
     }
 }
  
-/* ─── INIT ────────────────────────────────────────────── */
+/* INIT */
  
 document.addEventListener('DOMContentLoaded', () => {
     renderizarProdutos();
