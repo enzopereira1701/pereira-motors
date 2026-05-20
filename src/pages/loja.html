@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/src/css/reset.css">
+    <link rel="stylesheet" href="/src/css/variables.css">
+    <link rel="stylesheet" href="/src/css/components.css">
+    <link rel="stylesheet" href="/src/css/style.css">
+    <title>Pereira Motors | Carrinho</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="/src/assets/images/logo_pereiramotors.png" alt="Logo">
+                <h1><span>Pereira</span> Motors</h1>
+            </div>
+            <ul>
+                <li><a href="/index.html">Início</a></li>
+                <li><a href="loja.html">Loja</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="carrinho-main">
+        <h1 class="title">Seu Carrinho</h1>
+
+        <div class="carrinho-wrapper">
+
+            <section>
+                <ul id="lista-carrinho"></ul>
+            </section>
+
+            <aside class="resumo-financeiro">
+                <h2>Resumo da Compra</h2>
+
+                <div class="resumo-linha">
+                    <span>Subtotal</span>
+                    <span id="subtotal">R$ 0,00</span>
+                </div>
+                <div class="resumo-linha">
+                    <span>Frete</span>
+                    <span class="frete-gratis">Grátis</span>
+                </div>
+                <div class="resumo-linha" id="linha-desconto" style="display:none;">
+                    <span>Desconto (10%)</span>
+                    <span id="valor-desconto"></span>
+                </div>
+
+                <div class="resumo-total">
+                    <span>Total</span>
+                    <span id="total-compra">R$ 0,00</span>
+                </div>
+
+                <button class="btn btn-secondary" id="btn-desconto">
+                    🏷 Aplicar desconto de 10%
+                </button>
+                <button class="btn btn-primary">
+                    Finalizar Compra →
+                </button>
+            </aside>
+
+        </div>
+    </main>
+
+    <script src="/src/js/script.js"></script>
+</body>
+</html>
