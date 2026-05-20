@@ -55,7 +55,7 @@ nav ul li a {
   font-size: 15px;
   color: #000;
 
-  background-color: #ffffff;
+  background-color: #e5f5c7b2;
   padding: 10px 28px;
   border-radius: 50px;
   border: 1px solid #ddd;
@@ -80,7 +80,7 @@ nav ul li a:hover {
   align-items: center;
   justify-content: center;
 
-  background: linear-gradient(to right, #1a1a1a, #293a42);
+  background: linear-gradient(to right, #1a1a1a, #004d06);
   position: relative;
 
   margin-top: 110px;
